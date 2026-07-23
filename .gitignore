@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.env
+*.log
+
+# SQLite runtime files (migrations/ IS committed)
+backend/prisma/dev.db
+backend/prisma/dev.db-journal

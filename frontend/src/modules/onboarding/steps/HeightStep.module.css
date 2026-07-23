@@ -1,0 +1,53 @@
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+
+.stepButton {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 1px solid var(--color-border);
+  background: var(--color-section-bg);
+  color: var(--color-text);
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.stepButton:active {
+  transform: scale(0.95);
+}
+
+.valueBox {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 140px;
+  justify-content: center;
+}
+
+.number {
+  width: 110px;
+  border: none;
+  background: transparent;
+  color: var(--color-text);
+  font-size: 56px;
+  font-weight: 800;
+  text-align: center;
+  -moz-appearance: textfield;
+}
+
+.number::-webkit-outer-spin-button,
+.number::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.unit {
+  font-size: 18px;
+  color: var(--color-hint);
+}

@@ -1,0 +1,15 @@
+.dots {
+  display: flex;
+  gap: 6px;
+}
+
+.dot {
+  height: 4px;
+  flex: 1;
+  border-radius: 2px;
+  background: var(--color-border);
+}
+
+.active {
+  background: var(--color-accent);
+}

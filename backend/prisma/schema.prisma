@@ -1,0 +1,24 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// SQLite has no native enum support in Prisma, so `gender` and `locationPref`
+// are stored as String and constrained at the application layer
+// (see src/types/domain.ts + src/validation/onboarding.schema.ts).
+// When migrating to Postgres these can become real Prisma `enum` fields.
+model User {
+  id            String   @id @default(uuid())
+  telegramId    BigInt   @unique
+  gender        String
+  height        Int
+  locationPref  String
+  currentStreak Int      @default(0)
+  createdAt     DateTime @default(now())
+
+  @@map("users")
+}

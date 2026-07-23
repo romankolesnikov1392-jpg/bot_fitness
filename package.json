@@ -1,0 +1,26 @@
+{
+  "name": "zakalka",
+  "private": true,
+  "version": "0.0.0",
+  "workspaces": [
+    "backend",
+    "frontend",
+    "bot"
+  ],
+  "scripts": {
+    "dev": "concurrently -n backend,frontend,bot -c blue,green,magenta \"npm:dev:backend\" \"npm:dev:frontend\" \"npm:dev:bot\"",
+    "dev:backend": "npm run dev -w backend",
+    "dev:frontend": "npm run dev -w frontend",
+    "dev:bot": "npm run dev -w bot",
+    "build": "npm run build -w backend && npm run build -w frontend && npm run build -w bot",
+    "lint": "npm run lint -w backend && npm run lint -w frontend && npm run lint -w bot",
+    "prisma:generate": "npm run prisma:generate -w backend",
+    "prisma:migrate": "npm run prisma:migrate -w backend",
+    "prisma:studio": "npm run prisma:studio -w backend"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.15.0",
+    "concurrently": "^9.1.0",
+    "typescript-eslint": "^8.15.0"
+  }
+}
